@@ -1,0 +1,19 @@
+{
+  "name": "T-05: Terraform Module",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu-22.04",
+  "features": {
+    "ghcr.io/devcontainers/features/terraform:1": { "version": "latest", "tflint": "latest" },
+    "ghcr.io/devcontainers/features/docker-in-docker:2": { "version": "latest", "moby": true, "dockerDashComposeVersion": "v2" }
+  },
+  "customizations": {
+    "vscode": {
+      "extensions": ["hashicorp.terraform", "streetsidesoftware.code-spell-checker-german"],
+      "settings": {
+        "terminal.integrated.defaultProfile.linux": "bash",
+        "[terraform]": { "editor.defaultFormatter": "hashicorp.terraform", "editor.formatOnSave": true }
+      }
+    }
+  },
+  "postCreateCommand": "echo '✅ Umgebung bereit!' && terraform --version && echo '👉 Starte mit: cat README.md'",
+  "remoteUser": "vscode"
+}
